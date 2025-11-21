@@ -1,0 +1,1283 @@
+/* ریست */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+   /* تنظیمات کلی */
+    body {
+      font-family: 'b nazanin',  ans-serif;
+      background-color: #f7f9f7;
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+      color: #333;
+    }
+     .main-header {
+      background-color: #2c3e50;
+      /* box-shadow: 0 2px 4px rgba(0,0,0,0.1); */
+      padding: 10px 20px;
+        color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000
+    }
+ .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* بنر با افکت پارالاکس */ 
+     .banner {
+      height: 320px;
+      background-image: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1350&q=80');
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      font-size: 2.5rem;
+      font-weight: 700;
+      padding: 0 15px;
+      text-align: center;
+    }
+    .banner p {
+      font-size: 1.5rem;
+      margin-top: 10px;
+      font-weight: 800;
+    } 
+
+
+.hero-carousel {
+  position: relative;
+  overflow: hidden;
+  max-width: 1200px;
+  height: 320px;
+  margin: 40px auto;
+  border-radius: 8px;
+  direction: ltr;
+  background: #222;
+}
+
+.carousel-wrapper {
+  display: flex;
+  width: 300%;
+  transition: transform 0.6s ease-in-out;
+}
+
+.slide {
+  width: calc(100% / 3);
+  flex-shrink: 0;
+  height: 320px;
+  position: relative;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.slide-text {
+  position: absolute;
+  bottom: 20px;
+  left: 30px;
+  color: #fff;
+  background: rgba(0,0,0,0.5);
+  padding: 10px 20px;
+  border-radius: 6px;
+}
+
+/* دکمه‌های کنترلی */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 28px;
+  background: rgba(0,0,0,0.4);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 2;
+  border-radius: 50%;
+   user-select: none; 
+  transition: background 0.3s ease;
+}
+
+.prev:hover, .next:hover {
+  background: rgba(0,0,0,0.7);
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* دایره‌های پایین */
+.dots {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 5px;
+  background: #bbb;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.dot.active {
+  background: #fff;
+}
+
+/* دسته بندی ها */
+    .categories {
+      max-width: 1000px;
+      margin: 30px auto 10px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .category {
+      background-color: #e8f0e9;
+      color: #3b6b42;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      /* user-select: none; */
+    }
+    .category:hover {
+      background-color: #c1d4bc;
+    }
+
+    /* بخش کتاب ها */
+    .books-section {
+      max-width: 1200px;
+      margin: 30px auto 50px;
+      padding: 0 15px;
+    }
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #2f4f2f;
+      border-bottom: 3px solid #6a9c78;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    /* گرید کارت کتاب ها */
+    .books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 25px;
+}
+
+
+    /* کارت کتاب */
+    .book-card {
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards;
+}
+    .book-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+
+  .book-image {
+  width: 100%;         /* تصویر تمام عرض کارت را بپوشاند */
+  height: 250px;       /* ارتفاع مناسب برای همه تصاویر */
+  object-fit: cover;   /* حفظ نسبت و برش مناسب تصویر */
+  display: block;      /* حذف فاصله زیر تصویر */
+  border-bottom: 1px solid #ddd; /* جداکننده تصویر و محتوا */
+  border-top-left-radius: 10px;  /* هم‌راستا با شعاع کارت */
+  border-top-right-radius: 10px;
+}
+
+
+  .book-card {
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards;
+  display: flex;
+  flex-direction: column;
+}
+
+.book-info {
+  padding: 15px;
+  flex-grow: 1; /* باعث می‌شود بخش info همیشه در پایین بماند */
+}
+
+
+    /* انیمیشن Fade-in */
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* ریسپانسیو */
+    @media (max-width: 768px) {
+      .banner {
+        font-size: 1.8rem;
+        height: 220px;
+      }
+      .book-image {
+        height: 220px;
+      }
+    }
+    @media (max-width: 480px) {
+      .search-bar {
+        flex-direction: column;
+        max-width: 90%;
+      }
+      .search-bar input[type="text"] {
+        border-radius: 6px 6px 0 0;
+        border-right: 2px solid #6a9c78;
+      }
+      .search-bar button {
+        border-radius: 0 0 6px 6px;
+        margin-top: 5px;
+      }
+      .categories {
+        justify-content: center;
+      }
+    }
+    * {
+  box-sizing: border-box;
+}
+
+/* a {
+  text-decoration: none;
+  color: inherit;
+} */
+
+/* هدر */
+header {
+  background: linear-gradient(to left, #2c3e50, #34495e);
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+header p {
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+/* ناوبری */
+nav {
+  background-color: #2c3e50;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  flex-wrap: wrap;
+  direction: rtl;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+
+.menu {
+  display: flex;
+  gap: 20px;
+}
+
+.menu a {
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  color: #f1c40f;
+}
+
+/* استایل منوی موبایل - پنهان پیش فرض */
+.navbar {
+  display: flex;
+  gap: 20px;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: white;
+  cursor: pointer;
+}
+
+/* تغییر نمایش در موبایل */
+@media (max-width: 768px) {
+  .navbar {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background-color: #2c3e50;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    padding: 15px 20px;
+    border-radius: 0 0 8px 8px;
+  }
+  .navbar.show {
+    display: flex;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .navbar-menu li {
+    padding: 10px 0;
+  }
+  .navbar-menu li a:hover {
+    color: #6a9c78;
+    text-decoration: underline;
+  }
+}
+
+/* هاور برای دسکتاپ */
+.navbar-menu li a:hover {
+  color: #6a9c78;
+  text-decoration: underline;
+}
+
+/* استایل دکمه های ورود/ثبت نام */
+.header-actions button {
+  background-color: #6a9c78;
+  border: none;
+  color: white;
+  padding: 7px 15px;
+  border-radius: 20px;
+  margin-left: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-weight: 600;
+}
+.header-actions button:hover {
+  background-color: #4e7150;
+}
+
+
+/* جستجو */
+.search-section {
+  background-color: #ffffff;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.search-section h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+.search-box {
+    .search-box {
+        width: 100%;
+        margin: 10px 0;
+      }
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      padding: 8px;
+      flex: 1;
+      font-size: 14px;
+      border-radius: 4px;
+    }
+
+    .search-box button {
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box button:hover {
+      background-color: #1e8449;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+   .auth-buttons button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+   .auth-buttons button:hover {
+      background-color: #2980b9;
+    }
+
+/* معرفی */
+.hero {
+  background: url('https://images.unsplash.com/photo-1512820790803-83ca734da794') no-repeat center center / cover;
+  color: rgb(20, 9, 9);
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero h2 {
+  font-size: 36px;
+  margin-bottom: 15px;
+
+}
+
+.hero p {
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+
+.hero a {
+  background-color: #f39c12;
+  padding: 12px 24px;
+  border-radius: 6px;
+  color: white;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.hero a:hover {
+  background-color: #d35400;
+}
+
+/* دسته‌بندی‌ها */
+.categories {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.categories h3 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #2c3e50;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.category {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.category:hover {
+  background-color: #dcdde1;
+  transform: translateY(-5px);
+}
+
+/* کتاب‌های ویژه */
+.books {
+  background-color: #f2f2f2;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.books h3 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #2c3e50;
+}
+
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.book {
+  background: white;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  text-align: right;
+}
+
+.book:hover {
+  transform: scale(1.03);
+}
+
+.book img {
+  max-width: 100%;
+  height:200px;
+  border-radius: 4px;
+  
+}
+
+.book h4 {
+  margin-top: 12px;
+  font-size: 18px;
+  color: #2c3e50;
+}
+
+.book p {
+  font-size: 14px;
+  color: #555;
+  margin: 6px 0;
+}
+
+/* فوتر */
+footer {
+  background-color: #2c3e50;
+  color: white;
+  text-align: center;
+  padding: 20px 10px;
+  font-size: 14px;
+  line-height: 1.8;
+  direction: rtl;
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+  .menu {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background-color: #34495e;
+  }
+
+  .menu.show {
+    display: flex;
+  }
+
+
+
+  .navbar {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .menu a {
+    padding: 12px 20px;
+    border-top: 1px solid #444;
+    text-align: right;
+  }
+}
+/* === ناوبری اصلی === */
+.navbar {
+      background-color: #2c3e50;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.navbar-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.navbar-icons img {
+  width: 24px;
+  height: 24px;
+  filter: brightness(0) invert(1);
+  cursor: pointer;
+}
+
+/* منوی اصلی */
+.navbar-menu {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-menu li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar-menu li a:hover {
+  color: #d4fcd4;
+}
+
+/* همبرگر در دسکتاپ مخفی */
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+  .navbar-menu {
+    flex-direction: column;
+    width: 100%;
+    display: none;
+    background-color: #3b6b42;
+    margin-top: 10px;
+  }
+
+  .navbar-menu.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+/* نوار بالایی */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+  color: white;
+  position: relative;
+  background-color: #2c3e50
+}
+.logo {
+      font-size: 1.7rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color:  #2f4f2f;
+      flex: 1;
+    }
+
+    .logo i {
+      color:  #f1c40f;
+    }
+
+
+
+/* منو وسط */
+.navbar-menu {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+  direction: rtl;
+}
+
+.navbar-menu {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+  direction: rtl;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+ .header-actions button {
+      padding: 7px 16px;
+      border: none;
+      border-radius: 4px;
+      background-color: #2c3e50;
+      color: white;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background-color 0.3s ease;
+    }
+   .header-actions button:hover {
+  background-color: #2980b9;
+}
+
+/* آیکون‌ها در سمت چپ */
+.navbar-icons {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.navbar-icons img {
+  width: 24px;
+  height: 24px;
+  filter: brightness(0) invert(1);
+  cursor: pointer;
+}
+
+/* همبرگر در دسکتاپ مخفی */
+.search-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+  height: 42px;
+}
+
+.search-bar input {
+  flex: 1;
+  border: none;
+  padding: 0 12px;
+  font-size: 14px;
+  height: 100%;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.search-bar button {
+  background-color: green;
+  color: white;
+  border: none;
+  padding: 0 16px;
+  height: 100%;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.search-bar button i {
+  margin-left: 6px;
+  font-style: normal; /* اگه از Font Awesome استفاده نمی‌کنی */
+}
+  /* منوی موبایل */
+    .navbar {
+      position: relative;
+    }
+    
+/* دکمه‌های ورود/ثبت‌نام داخل منوی موبایل */
+      .mobile-auth {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 0 10px 0;
+      }
+
+      .mobile-auth button {
+        width: 100%;
+        padding: 10px 0;
+        font-size: 1rem;
+        border: none;
+        background-color: #3b6b42;
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      .mobile-auth button:hover {
+        background-color: #2e5d2f;
+      }
+    
+
+     
+   
+
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .auth-buttons button {
+      background-color: #2c3e50;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.3s ease;
+    }
+
+     button:hover {
+      background-color: #2980b9;
+    }
+
+    /* دکمه خروج */
+     .logout-btn {
+      background-color: #e74c3c;
+    }
+
+   .logout-btn:hover {
+      background-color: #c0392b;
+    }
+/* مودال اصلی */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 60px;
+  z-index: 9999;
+
+}
+
+/* نمایش مودال با کلاس show */
+.modal.show {
+  display: flex;
+}
+
+/* محتوای مودال */
+
+/* انیمیشن نمایش مودال */
+
+
+/* دکمه × برای بستن */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #140f0f;
+}
+
+.modal-content input,
+.modal-content button {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 5px;
+  border: 1px solid #140f0f;
+}
+
+.modal-content button {
+  background: #095e3c;
+  color: white;
+  border: none;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+.navbar-menu li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.navbar-menu li a:hover {
+  color: #f1c40f;
+}
+    /* --- ریسپانسیو --- */
+    @media (max-width: 768px) {
+      /* مخفی کردن دکمه‌های دسکتاپ */
+      .header-actions {
+        display: none;
+      }
+
+    
+
+      /* منوی موبایل مخفی پیش‌فرض */
+      .navbar {
+        display: none;
+        width: 100%;
+        background: #fff;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        z-index: 999;
+      }
+
+      /* نمایش منو وقتی کلاس active باشه */
+      .navbar.active {
+        display: block;
+      }
+
+      .navbar-menu {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .navbar-menu li {
+        padding: 12px 20px;
+        border-bottom: 1px solid #eee;
+      }
+
+      /* دکمه‌های ورود/ثبت‌نام داخل منوی موبایل */
+     
+    }
+  
+.menu a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.auth-buttons button {
+  background:  #2c3e50;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .auth-buttons {
+    width: 100%;
+    justify-content: flex-start;
+    margin-top: 10px;
+  }
+
+  .auth-buttons button {
+    width: auto;
+  }
+}
+/* دکمه‌های دسکتاپ */
+.desktop-auth {
+  display: flex;
+  gap: 10px;
+}
+
+/* فقط در موبایل مخفی شود */
+@media (max-width: 768px) {
+  .desktop-auth {
+    display: none;
+  }
+  .mobile-auth-icon {
+    display: block;
+    position: relative;
+    cursor: pointer;
+    font-size: 20px;
+    color: white;
+  }
+}
+
+/* پیش‌فرض: منوی موبایل auth مخفی باشد */
+.mobile-auth-menu {
+  display: none;
+  position: absolute;
+  top: 30px;
+  right: 0;
+  background: white;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 999;
+  padding: 10px;
+}
+
+.mobile-auth-menu button {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+  background: #2980b9;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* در دسکتاپ آیکون موبایل پنهان باشد */
+.mobile-auth-icon {
+  display: none;
+}
+
+
+
+
+
+/*     
+  
+    @keyframes slideDown {
+      from {
+        transform: translateY(-30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    } */
+/* ریسپانسیو */
+@media (max-width: 768px) {
+     .search-box {
+        margin: 10px 0;
+        width: 100%;
+      }
+
+    
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar-menu {
+    flex-direction: column;
+    width: 100%;
+    display: none;
+    background-color: #3b6b42;
+    margin-top: 10px;
+  }
+
+  .navbar-menu.active {
+    display: flex;
+  }
+
+
+  .navbar-icons {
+    margin-top: 10px;
+  }
+}
+.right-side {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+ .cart-icon {
+      position: relative;
+      font-size: 1.3rem;
+      color: #edf1ee;
+      cursor: pointer;
+      margin-left: 15px;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background-color: red;
+      color: white;
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 50%;
+    
+ @media (max-width: 768px) {
+  .right-side {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .cart-icon {
+    order: -1; /* یا به بالا منتقل شود */
+  }
+}
+
+/* پس‌زمینه مودال */
+
+
+/* محتوای مودال که اسلاید می‌شود */
+
+
+/* وقتی مودال فعال است */
+.slide-modal.active .slide-content {
+  right: 0;
+}
+
+
+
+button:hover {
+  background-color: #07070f50;
+}
+
+/* ریسپانسیو */
+@media (max-width: 480px) {
+  .slide-content {
+    width: 100%;
+  }
+}
+  @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .search-box {
+        width: 100%;
+        margin: 10px 0;
+      }
+
+      .auth-buttons {
+        width: 100%;
+        justify-content: flex-start;
+        margin-top: 10px;
+      }
+
+    
+    }
+  }
+  /* دکمه همبرگر */
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 60px;
+  z-index: 9999;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 8px;
+  padding: 30px 20px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transform: translateY(-50px);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.modal.show .modal-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+
+
+.modal-content input,
+.modal-content button {
+  display: block;
+  width: 90%;
+  margin-top: 10px;
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+
+
+.modal-content button:hover {
+  background: yellow;
+}
+ /* مخفی کردن منو در موبایل به طور پیش‌فرض */
+.navbar {
+  display: none;
+}
+
+/* وقتی فعال شد (با کلیک روی همبرگر) */
+.navbar.active {
+  display: block;
+}
+
+/* نمایش منو همیشه در دسکتاپ */
+@media (min-width: 768px) {
+  .navbar {
+    display: block !important;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+}
+
+
+

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>فروشگاه کتاب اساتید و دانشجویان</title>
+    <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    rel="stylesheet"
+  />
+  <link href="https://cdn.fontcdn.ir/Font/Persian/Shabnam/Shabnam.css" rel="stylesheet" />
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet">
+
+  <style>
+ 
+
+  </style>
+</head>
+<body>
+<!-- ===== ناوبری اصلی (Navbar) ===== -->
+<header class="main-header">
+  <div class="header-container">
+    <!-- لوگو -->
+    <div class="logo">📚 فروشگاه کتاب</div>
+
+    <!-- دکمه همبرگر موبایل -->
+    <button id="hamburger" class="menu-toggle" onclick="toggleMenu()" aria-label="باز کردن منو">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- منوی اصلی -->
+    <nav class="navbar">
+      <ul class="navbar-menu">
+        <li><a href="#">صفحه اصلی</a></li>
+        <li><a href="#">دسته‌بندی</a></li>
+        <li><a href="about.html">درباره ما</a></li>
+        <li><a href="contact us.html">تماس با ما</a></li>
+
+        <!-- مخصوص موبایل -->
+       
+      </ul>
+    </nav>
+
+    <!-- دکمه‌های ورود/ثبت‌نام مخصوص دسکتاپ -->
+    <div class="header-actions desktop-auth">
+  <button onclick="openModal('loginModal')">ورود</button>
+  <button onclick="openModal('registerModal')">ثبت‌نام</button>
+
+  <div class="cart-icon" aria-label="سبد خرید"onclick="openModal('cartModal')">
+    <i class="fas fa-shopping-cart"></i>
+    <span class="cart-count">2</span>
+  </div>
+</div>
+
+  </div>
+ 
+
+</header>
+
+
+
+
+
+  <!-- بنر -->
+   <section class="banner">
+    فروشگاه کتاب اساتید و دانشجویان
+    <p>جدیدترین کتاب‌های تخصصی و دانشگاهی با بهترین قیمت‌ها</p>
+  </section> 
+ <section class="hero-carousel">
+  <div class="carousel-wrapper">
+    <div class="slide">
+      <img src="images/book1.jpeg" alt="بنر ۱" />
+      <div class="slide-text">
+        <h2>به فروشگاه کتاب خوش آمدید</h2>
+        <p>مجموعه‌ای از بهترین منابع دانشگاهی برای دانشجویان و اساتید</p>
+      </div>
+    </div>
+    <div class="slide">
+      <img src="images/book2.jpg" alt="بنر ۲" />
+      <div class="slide-text">
+        <h2>تخفیف ویژه پاییز</h2>
+        <p>تا ۳۰٪ تخفیف روی کتاب‌های منتخب</p>
+      </div>
+    </div>
+    <div class="slide">
+      <img src="images/book3.png" alt="بنر ۳" />
+      <div class="slide-text">
+        <h2>خرید آسان، تحویل سریع</h2>
+        <p>سفارش بده و کتابتو درب منزل تحویل بگیر</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- دکمه‌های کنترلی -->
+  <button class="prev" aria-label="اسلاید قبلی">&#10094;</button>
+  <button class="next" aria-label="اسلاید بعدی">&#10095;</button>
+
+  <!-- دایره‌های وضعیت -->
+  <div class="dots">
+    <span class="dot active" aria-label="اسلاید 1"></span>
+    <span class="dot" aria-label="اسلاید 2"></span>
+    <span class="dot" aria-label="اسلاید 3"></span>
+  </div>
+</section>
+
+
+
+  <!-- نوار جستجو -->
+     <!-- جستجو -->
+ <!-- نوار جستجو -->
+<!-- نوار جستجو -->
+<form class="search-bar">
+  <input type="text" placeholder="جستجوی کتاب..." />
+  <button type="submit">
+    <i class="fas fa-search"></i> جستجو
+  </button>
+</form>
+
+
+
+  <!-- دسته بندی کتاب‌ها -->
+  <!-- <nav class="categories" aria-label="دسته بندی کتاب‌ها">
+    <div class="category">فناوری</div>
+    <div class="category">مهندسی</div>
+    <div class="category">ریاضیات</div>
+    <div class="category">اموزشی</div>
+  </nav> -->
+
+  <!-- بخش کتاب‌های پرفروش -->
+ <section class="books-section" aria-labelledby="best-sellers-title">
+  <h2 id="best-sellers-title" class="section-title">کتاب‌های پرفروش</h2>
+
+  <div class="books-grid">
+    <article class="book-card" tabindex="0">
+      <img src="images/riazimohandesi-220masale-scaled.jpg" alt="کتاب ریاضی پیشرفته" class="book-image" />
+      <div class="book-info">
+        <h3 class="book-title">ریاضی پیشرفته برای دانشجویان</h3>
+        <p class="book-author">دکتر علی رضایی</p>
+        <p class="book-price">۷۵,۰۰۰ تومان</p>
+      </div>
+    </article>
+
+    <article class="book-card" tabindex="0">
+      <img src="images/OJBo8bJuJfig1aXs.jpg" alt="کتاب فیزیک پایه" class="book-image" />
+      <div class="book-info">
+        <h3 class="book-title">اصول طراحی مدار چاپی</h3>
+        <p class="book-author">دکتر سارا محمدی</p>
+        <p class="book-price">۶۵,۰۰۰ تومان</p>
+      </div>
+    </article>
+
+    <article class="book-card" tabindex="0">
+      <img src="images/1483272.webp" alt="کتاب زبان انگلیسی" class="book-image" />
+      <div class="book-info">
+        <h3 class="book-title">مقدمه ای بر برنامه نویسی</h3>
+        <p class="book-author">مریم حسینی</p>
+        <p class="book-price">۵۵,۰۰۰ تومان</p>
+      </div>
+    </article>
+</section>
+
+
+ 
+
+    
+    </div>
+  </section>
+<!-- ===== فوتر ===== -->
+<footer style="background-color: #2f4f2f; color: white; padding: 40px 20px; margin-top: 60px;">
+  <div style="max-width: 1200px; margin: auto; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between;">
+
+    <!-- شبکه‌های اجتماعی -->
+    <div style="flex: 1 1 200px;">
+      <h3 style="margin-bottom: 15px;">ما را دنبال کنید</h3>
+      <div style="display: flex; gap: 15px;">
+        <a href="https://facebook.com" target="_blank" title="Facebook">
+          <img src="https://cdn-icons-png.flaticon.com/24/733/733547.png" alt="Facebook" />
+        </a>
+        <a href="https://instagram.com" target="_blank" title="Instagram">
+          <img src="https://cdn-icons-png.flaticon.com/24/2111/2111463.png" alt="Instagram" />
+        </a>
+        <a href="https://t.me" target="_blank" title="Telegram">
+          <img src="https://cdn-icons-png.flaticon.com/24/2111/2111646.png" alt="Telegram" />
+        </a>
+        <a href="https://linkedin.com" target="_blank" title="LinkedIn">
+          <img src="https://cdn-icons-png.flaticon.com/24/145/145807.png" alt="LinkedIn" />
+        </a>
+      </div>
+    </div>
+
+    <!-- اطلاعات تماس -->
+    <div style="flex: 1 1 200px;">
+      <h3 style="margin-bottom: 15px;">اطلاعات تماس</h3>
+      <p>📍 آدرس: تهران، خیابان انقلاب، فروشگاه کتاب علمی</p>
+      <p>📞 تلفن: ۰۲۱-۱۲۳۴۵۶۷۸</p>
+      <p>✉️ ایمیل: info@bookstore.ir</p>
+    </div>
+
+    <!-- فرم نظرخواهی -->
+   
+
+  </div>
+
+  <div style="text-align: center; margin-top: 30px; font-size: 0.9rem; border-top: 1px solid #fff3; padding-top: 15px;">
+    © 2025 فروشگاه کتاب علمی. تمام حقوق محفوظ است.
+  </div>
+</footer>
+ <!-- مودال ورود -->
+    <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModals('loginModal')">&times;</button>
+      <h3>ورود</h3>
+      <input type="text" placeholder="نام کاربری یا ایمیل" />
+      <input type="password" placeholder="رمز عبور" />
+      <button>ورود</button>
+    </div>
+  </div>
+    <!-- مودال ثبت‌نام -->
+  <div class="modal" id="registerModal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModals('registerModal')">&times;</button>
+      <h3>ثبت‌نام</h3>
+      <input type="text" placeholder="نام کامل" />
+      <input type="email" placeholder="ایمیل" />
+      <input type="password" placeholder="رمز عبور" />
+      <button>ثبت‌نام</button>
+    </div>
+  </div>
+  <div class="modal" id="cartModal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('cartModal')">&times;</button>
+    <h2>سبد خرید</h2>
+    <p>در حال حاضر ۲ کالا در سبد خرید شماست.</p>
+    <!-- اینجا می‌تونی محتوای سبد خرید رو نمایش بدی -->
+  </div>
+</div>
+
+<script>
+    // باز کردن مودال
+  function openModal(id) {
+    document.getElementById(id).classList.add('show');
+  }
+
+  // بستن مودال
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('show');
+  }
+
+  // بستن با کلیک بیرون از محتوا
+  window.addEventListener('click', function (e) {
+    const modals = document.querySelectorAll('.modal');
+    modals.forEach(modal => {
+      if (e.target === modal) {
+        modal.classList.remove('show');
+      }
+    });
+  });
+
+window.addEventListener('load', () => {
+  const wrapper = document.querySelector('.carousel-wrapper');
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  const prev = document.querySelector('.prev');
+  const next = document.querySelector('.next');
+  const carousel = document.querySelector('.hero-carousel');
+  let currentIndex = 0;
+  let autoPlayInterval;
+
+  function updateSlide(index) {
+    const percentage = index * (100 / slides.length);
+    wrapper.style.transform = `translateX(-${percentage}%)`;
+
+    dots.forEach(dot => dot.classList.remove('active'));
+    dots[index].classList.add('active');
+  }
+
+  function nextSlide() {
+    currentIndex = (currentIndex + 1) % slides.length;
+    updateSlide(currentIndex);
+  }
+
+  function prevSlide() {
+    currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+    updateSlide(currentIndex);
+  }
+
+  function startAutoPlay() {
+    autoPlayInterval = setInterval(nextSlide, 4000);
+  }
+
+  function stopAutoPlay() {
+    clearInterval(autoPlayInterval);
+  }
+
+  // دکمه‌ها
+  next.addEventListener('click', () => {
+    nextSlide();
+    stopAutoPlay();
+    startAutoPlay();
+  });
+
+  prev.addEventListener('click', () => {
+    prevSlide();
+    stopAutoPlay();
+    startAutoPlay();
+  });
+
+  // دایره‌ها
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+      currentIndex = index;
+      updateSlide(currentIndex);
+      stopAutoPlay();
+      startAutoPlay();
+    });
+  });
+
+  // توقف با هاور موس
+  carousel.addEventListener('mouseenter', stopAutoPlay);
+  carousel.addEventListener('mouseleave', startAutoPlay);
+
+  // حرکت با لمس (تاچ)
+  let startX = 0;
+  carousel.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
+  });
+
+  carousel.addEventListener('touchend', e => {
+    const endX = e.changedTouches[0].clientX;
+    if (endX - startX > 50) {
+      prevSlide();
+    } else if (startX - endX > 50) {
+      nextSlide();
+    }
+  });
+
+  // شروع اسلایدر
+  updateSlide(currentIndex);
+  startAutoPlay();
+});
+//باز و بسته شدن منوی همبرگری
+   function toggleMenu() {
+    const navbar = document.querySelector('.navbar');
+    navbar.classList.toggle('active');
+  }
+
+
+console.log('Script is running');
+
+
+
+
+</script>
+
+
+
+</body>
+</html>
